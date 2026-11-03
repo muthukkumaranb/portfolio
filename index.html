@@ -611,7 +611,7 @@ main, footer { position: relative; z-index: 1; }
 <nav class="nav gutter" aria-label="Site">
   <div class="inner">
     <a class="brand" href="#top">Muthukkumaran<span>.</span></a>
-    <div class="nav-links"><a href="#open-source">Open source</a><a href="#projects">Projects</a><a href="#demos">Demos</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#hackathons">Hackathons</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+    <div class="nav-links"><a href="#open-source">Open source</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#demos">Demos</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#hackathons">Hackathons</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
     <button class="pal-btn" id="palOpen" type="button" aria-haspopup="dialog" aria-label="Open quick navigation">Jump to <kbd>/</kbd></button><button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
   </div>
 </nav>
@@ -723,11 +723,41 @@ main, footer { position: relative; z-index: 1; }
   </div>
 </section>
 
+<section id="research" aria-labelledby="h-research" class="gutter">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="eyebrow">cat <b>~/research</b>/conformal-drive-shift</span>
+      <h2 id="h-research"><span class="num">II.</span>Research: a first paper, start to finish</h2>
+      <p>An independent, first-author study I designed, ran and wrote end to end, on three years of real operational data. The paper and all the code are public.</p>
+    </div>
+    <div class="flag">
+      <article class="win fwin reveal">
+        <div class="win-bar"><i></i><i></i><i></i><span>~/research/conformal-drive-shift · sole author · 2026</span></div>
+        <div class="pwin-body">
+          <div class="txt">
+            <h3>Conformal prediction under temporal shift<span class="sub">Does a coverage guarantee survive when the data drifts over time?</span></h3>
+            <div class="kv">
+              <div><span class="l">Data</span><b>19.7M</b><span>drive-days of real Backblaze data, 2021&ndash;2023; 1,532 real failures</span></div>
+              <div><span class="l">Finding</span><b>15&times; steadier</b><span>ACI holds coverage within 1&nbsp;pt/month (std 0.002) where fixed conformal swings &plusmn;10&ndash;15&nbsp;pts (std 0.034)</span></div>
+            </div>
+            <ul class="tags"><li>Python</li><li>LightGBM</li><li>conformal prediction</li><li>ACI</li><li>Backblaze</li></ul>
+            <div class="links"><a href="https://github.com/muthukkumaranb/conformal-drive-shift">Repo &rarr;</a><a href="conformal-drive-shift-paper.pdf">Paper (PDF)</a></div>
+          </div>
+          <figure class="viz">
+            <div class="viz-cap"><span>empirical coverage &middot; 17 test months</span><span style="color:var(--accent)">ACI holds 90%</span></div>
+            <img src="img/coverage_over_time.png" alt="Empirical coverage per test month on real Backblaze data: fixed split and Mondrian conformal fluctuate between 84 and 98 percent while ACI stays within about one point of the 90 percent target every month." loading="lazy" style="display:block;width:100%;height:auto;background:#fff;border-radius:6px">
+          </figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="projects" aria-labelledby="h-proj" class="gutter">
   <div class="inner">
     <div class="sec-head">
       <span class="eyebrow">ls <b>~/projects</b></span>
-      <h2 id="h-proj"><span class="num">II.</span>Systems I built: half model, half infrastructure</h2>
+      <h2 id="h-proj"><span class="num">III.</span>Systems I built: half model, half infrastructure</h2>
       <p>All team projects: each card says the team size and what I personally built. SHIKRA and ShadowCat came from my Smart India Hackathon 2026 team of 6, which I led; the case studies cover both the ML and the systems side, with baselines and live demos.</p>
     </div>
     <div class="flag">
@@ -849,7 +879,7 @@ main, footer { position: relative; z-index: 1; }
   <div class="inner">
     <div class="sec-head">
       <span class="eyebrow">./run <b>demos</b></span>
-      <h2 id="h-demos"><span class="num">III.</span>Two live demos from the SIH projects</h2>
+      <h2 id="h-demos"><span class="num">IV.</span>Two live demos from the SIH projects</h2>
       <p>Both run in your browser on real outputs: the first replays SHIKRA's committed model predictions, the second computes real SHA-256 hashes.</p>
     </div>
     <div class="demos-stack">
@@ -887,7 +917,7 @@ main, footer { position: relative; z-index: 1; }
   <div class="inner">
     <div class="sec-head">
       <span class="eyebrow">cat <b>~/notes/*.md</b></span>
-      <h2 id="h-writing"><span class="num">IV.</span>Notes on things I fixed or built</h2>
+      <h2 id="h-writing"><span class="num">V.</span>Notes on things I fixed or built</h2>
     </div>
     <ul class="posts">
       <li><span class="mono muted">Oct 2026</span><div><a href="notes-x-or-default.html">The <code>x or default</code> bug in Haystack's Lara translator</a><p>A detailed review: how a common Python idiom silently ignored <code>reasoning=False</code>, the root cause, the fix and its regression test, the edge cases it leaves open, and a checklist for any codebase.</p></div></li>
@@ -899,7 +929,7 @@ main, footer { position: relative; z-index: 1; }
   <div class="inner">
     <div class="sec-head">
       <span class="eyebrow">cat <b>experience.log</b></span>
-      <h2 id="h-xp"><span class="num">V.</span>Experience</h2>
+      <h2 id="h-xp"><span class="num">VI.</span>Experience</h2>
     </div>
     <div class="xp">
       <div class="xp-item reveal">
@@ -950,7 +980,7 @@ main, footer { position: relative; z-index: 1; }
   <div class="inner">
     <div class="sec-head">
       <span class="eyebrow">ls <b>~/hackathons</b></span>
-      <h2 id="h-hack"><span class="num">VI.</span>Hackathons</h2>
+      <h2 id="h-hack"><span class="num">VII.</span>Hackathons</h2>
       <p>Finalist at 5 of the 10+ hackathons I've entered, and team lead for Smart India Hackathon 2026.</p>
     </div>
     <div class="hgrid">
@@ -973,7 +1003,7 @@ main, footer { position: relative; z-index: 1; }
   <div class="inner">
     <div class="sec-head">
       <span class="eyebrow">cat <b>education.md</b></span>
-      <h2 id="h-edu"><span class="num">VII.</span>Education</h2>
+      <h2 id="h-edu"><span class="num">VIII.</span>Education</h2>
     </div>
     <article class="win edu reveal">
       <div class="win-bar"><i></i><i></i><i></i><span>~/education/skcet</span><span class="r">2025 – 2029</span></div>
@@ -997,7 +1027,7 @@ main, footer { position: relative; z-index: 1; }
 
 <section id="skills" aria-labelledby="h-skills" class="gutter">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">pip list <b>--user</b></span><h2 id="h-skills"><span class="num">VIII.</span>What I work with</h2></div>
+    <div class="sec-head"><span class="eyebrow">pip list <b>--user</b></span><h2 id="h-skills"><span class="num">IX.</span>What I work with</h2></div>
     <dl class="skills">
       <dt>Backend</dt><dd>Python, Django, REST APIs, Celery, SQLite, HTMX, Streamlit, Java, C++</dd>
       <dt>ML</dt><dd>LightGBM, PyTorch, scikit-learn, conformal prediction, pandas, OpenCV, MediaPipe, Ollama</dd>
@@ -1009,7 +1039,7 @@ main, footer { position: relative; z-index: 1; }
 
 <section id="contact" aria-labelledby="h-contact" class="gutter">
   <div class="inner">
-    <div class="sec-head"><span class="eyebrow">./contact <b>--now</b></span><h2 id="h-contact"><span class="num">IX.</span>Hiring for a backend or ML intern?</h2></div>
+    <div class="sec-head"><span class="eyebrow">./contact <b>--now</b></span><h2 id="h-contact"><span class="num">X.</span>Hiring for a backend or ML intern?</h2></div>
     <div class="contact">
       <p>Email is the fastest way to reach me. I reply within a day.</p>
       <div class="email-row">
@@ -1301,6 +1331,7 @@ window.RUL_DATA = {"FD001-79":{"life":199,"c":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,
     var root = document.documentElement;
     var items = [
       { t: 'Open source: Haystack + LlamaIndex fixes', k: 'section', go: '#open-source' },
+      { t: 'Research: conformal prediction paper', k: 'section', go: '#research' },
       { t: 'Projects: SHIKRA and ShadowCat', k: 'section', go: '#projects' },
       { t: 'Try the live demos', k: 'section', go: '#demos' },
       { t: 'Writing', k: 'section', go: '#writing' },
