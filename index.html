@@ -808,11 +808,11 @@ main, footer { position: relative; z-index: 1; }
             <span class="hk-badge fin">Experiments Complete | Manuscript in Preparation</span>
             <h3>Conformal prediction under temporal shift<span class="sub">Fixed conformal calibration vs Adaptive Conformal Inference for drive-failure prediction</span></h3>
             <div class="kv">
-              <div><span class="l">Data</span><b>19.7M</b><span>drive-days of real Backblaze Drive Stats, three years; all 1,532 failures kept, healthy drive-days subsampled at 1%</span></div>
-              <div><span class="l">Finding</span><b>0.002</b><span>month-to-month coverage std under ACI at ~90% average coverage, vs 0.034 split and 0.029 Mondrian conformal</span></div>
+              <div><span class="l">Data</span><b>19.7M</b><span>Drive-days of real Backblaze Drive Stats, three years; all 1,532 failures kept, healthy drive-days subsampled at 1%</span></div>
+              <div><span class="l">Finding</span><b>0.002</b><span>Month-to-month coverage std under ACI at ~90% average coverage, vs 0.034 split and 0.029 Mondrian conformal</span></div>
             </div>
-            <p class="mine"><b>Method:</b> a LightGBM failure model wrapped in split, Mondrian and adaptive conformal prediction, evaluated month by month under temporal distribution shift. These are empirical results for this dataset and evaluation period, not a theoretical guarantee.</p>
-            <p class="mine"><b>Status:</b> experiments complete; the manuscript draft has been shared with an independent researcher for feedback. Not submitted to a journal or conference and not posted as a preprint; preparing for a possible arXiv and workshop submission. The code is public for reproducibility.</p>
+            <p class="mine"><b>Method:</b> A LightGBM failure model wrapped in split, Mondrian and adaptive conformal prediction, evaluated month by month under temporal distribution shift. These are empirical results for this dataset and evaluation period, not a theoretical guarantee.</p>
+            <p class="mine"><b>Status:</b> Experiments complete; the manuscript draft has been shared with an independent researcher for feedback. Not submitted to a journal or conference and not posted as a preprint; preparing for a possible arXiv and workshop submission. The code is public for reproducibility.</p>
             <ul class="tags"><li>Python</li><li>LightGBM</li><li>conformal prediction</li><li>adaptive conformal inference</li><li>Backblaze Drive Stats</li></ul>
             <div class="links"><a href="https://github.com/muthukkumaranb/conformal-drive-shift" target="_blank" rel="noopener noreferrer">Code repository &rarr;</a></div>
           </div>
@@ -841,13 +841,13 @@ main, footer { position: relative; z-index: 1; }
           <div class="txt">
             <span class="hk-badge fin">Protocol Development | Ethics Approval Pending</span>
             <h3>Hidden epileptogenic lesions<span class="sub">Can generative normative modelling help localise focal cortical dysplasia in MRI-negative epilepsy?</span></h3>
-            <p class="mine"><b>Proposed design (pre-specified, not yet run):</b> a 3D variational autoencoder trained only on healthy brain scans; multivariate normative modelling on 34 MELD features; a three-arm controlled comparison against a non-learned intensity-and-asymmetry baseline; three-way blinding; leakage-free ComBat harmonisation; surgical outcome as the reference standard.</p>
+            <p class="mine"><b>Proposed design (pre-specified, not yet run):</b> A 3D variational autoencoder trained only on healthy brain scans; multivariate normative modelling on 34 MELD features; a three-arm controlled comparison against a non-learned intensity-and-asymmetry baseline; three-way blinding; leakage-free ComBat harmonisation; surgical outcome as the reference standard.</p>
             <div class="kv">
               <div><span class="l">Power (planned)</span><b>~62%</b><span>Monte Carlo power with 15 patients if the two scores are unrelated; ~86% at &rho; = 0.5</span></div>
-              <div><span class="l">Technical pilot</span><b>4 / 8</b><span>synthetic phantoms where the planted anomaly was recovered, end to end</span></div>
+              <div><span class="l">Technical pilot</span><b>4 / 8</b><span>Synthetic phantoms where the planted anomaly was recovered, end to end</span></div>
             </div>
-            <p class="mine"><b>Done so far:</b> technical pilots only, on synthetic phantoms and the publicly released, de-identified Bonn FCD MRI dataset. A reduced-resolution pilot on the real data had a low hit rate, which is reported as a limitation.</p>
-            <p class="mine"><b>Not yet:</b> institutional ethics approval is pending and the study is not registered. No new patient data has been collected and there are no clinical results or clinical validation.</p>
+            <p class="mine"><b>Done so far:</b> Technical pilots only, on synthetic phantoms and the publicly released, de-identified Bonn FCD MRI dataset. A reduced-resolution pilot on the real data had a low hit rate, which is reported as a limitation.</p>
+            <p class="mine"><b>Not yet:</b> Institutional ethics approval is pending and the study is not registered. No new patient data has been collected and there are no clinical results or clinical validation.</p>
             <ul class="tags"><li>Python</li><li>PyTorch</li><li>3D VAE</li><li>SimpleITK</li><li>nibabel</li><li>generative normative modelling</li></ul>
           </div>
           <div class="pwin-side">
@@ -903,10 +903,10 @@ main, footer { position: relative; z-index: 1; }
         <div class="pwin-body">
           <div class="txt">
             <h3>SHIKRA<span class="sub">Predicting engine removals for a 54-aircraft fleet</span></h3>
-            <p class="mine"><b>My part:</b> the remaining-useful-life model (a LightGBM quantile ensemble with conformal 80% prediction intervals), the data-quality quarantine, and the HMAC-SHA-256 audit log for officer sign-off. <b>Team:</b> the 54-aircraft fleet simulation, 140 tests and bitwise-reproducible runs.</p>
+            <p class="mine"><b>My part:</b> The remaining-useful-life model (a LightGBM quantile ensemble with conformal 80% prediction intervals), the data-quality quarantine, and the HMAC-SHA-256 audit log for officer sign-off.<br><b>Team:</b> The 54-aircraft fleet simulation, 140 tests and bitwise-reproducible runs.</p>
             <div class="kv">
               <div><span class="l">ML · mine</span><b>11.64</b><span>RMSE on NASA C-MAPSS FD001 vs 18.45 published CNN (Babu 2016); 81% held-out coverage of 80% intervals</span></div>
-              <div><span class="l">Systems · team</span><b>72.7 → 0</b><span>unscheduled engine removals per year in a 54-aircraft simulation; CP-SAT scheduling</span></div>
+              <div><span class="l">Systems · team</span><b>72.7 → 0</b><span>Unscheduled engine removals per year in a 54-aircraft simulation; CP-SAT scheduling</span></div>
             </div>
             <ul class="tags"><li>Python</li><li>LightGBM</li><li>quantile regression</li><li>conformal prediction</li><li>NASA C-MAPSS</li><li>OR-Tools</li><li>Streamlit</li><li>SQLite</li><li>pytest</li></ul>
             <div class="links"><a href="shikra.html">Case study →</a><a href="#demos">Try the RUL demo</a><a href="https://github.com/muthukkumaranb/shikra">Repo</a></div>
@@ -932,10 +932,10 @@ main, footer { position: relative; z-index: 1; }
         <div class="pwin-body">
           <div class="txt">
             <h3>ShadowCat<span class="sub">Early attack warning with a log nobody can quietly edit</span></h3>
-            <p class="mine"><b>My part:</b> the data pipeline that turns flow records and raw PCAP captures into a 406-feature per-minute network state, and the Ed25519-signed SHA-256 audit chain with Merkle inclusion proofs. <b>Team results:</b> the detection and onset scores below and a 75-test suite.</p>
+            <p class="mine"><b>My part:</b> The data pipeline that turns flow records and raw PCAP captures into a 406-feature per-minute network state, and the Ed25519-signed SHA-256 audit chain with Merkle inclusion proofs.<br><b>Team results:</b> The detection and onset scores below and a 75-test suite.</p>
             <div class="kv">
               <div><span class="l">ML · team</span><b>0.907</b><span>5-minute onset F1, 37-fold leave-one-episode-out; detection F1 0.990</span></div>
-              <div><span class="l">Systems · mine</span><b>O(log n)</b><span>inclusion proof for any forecast; Ed25519-signed chain + Merkle root</span></div>
+              <div><span class="l">Systems · mine</span><b>O(log n)</b><span>Inclusion proof for any forecast; Ed25519-signed chain + Merkle root</span></div>
             </div>
             <ul class="tags"><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>PCAP processing</li><li>network flows</li><li>SHA-256</li><li>Ed25519</li><li>Merkle trees</li></ul>
             <div class="links"><a href="shadowcat.html">Case study →</a><a href="#demos">Tamper with the log</a><a href="https://github.com/muthukkumaranb/ShadowCat">Repo</a></div>
@@ -967,10 +967,10 @@ main, footer { position: relative; z-index: 1; }
         <div class="pwin-body">
           <div class="txt">
             <h3>SENTINEL<span class="sub">Catching insider threats: valid users doing valid actions in invalid patterns</span></h3>
-            <p class="mine"><b>My part:</b> most of the React + TypeScript investigation console; contributions to the Flask API, event processing, the ML dataset builder and the model registry; the API and architecture docs. <b>Team:</b> the behaviour engine, 60-minute sequence engine, Random Forest model, fused risk score and 47 tests.</p>
+            <p class="mine"><b>My part:</b> Most of the React + TypeScript investigation console; contributions to the Flask API, event processing, the ML dataset builder and the model registry; the API and architecture docs.<br><b>Team:</b> The behaviour engine, 60-minute sequence engine, Random Forest model, fused risk score and 47 tests.</p>
             <div class="kv">
-              <div><span class="l">ML</span><b>3-way fusion</b><span>behaviour 45% · sequence 30% · Random Forest 25%, scaled by operational context</span></div>
-              <div><span class="l">Systems</span><b>47 tests</b><span>live detection plane + analyst-feedback learning plane with gated promotion and rollback</span></div>
+              <div><span class="l">ML</span><b>3-way fusion</b><span>Behaviour 45% · sequence 30% · Random Forest 25%, scaled by operational context</span></div>
+              <div><span class="l">Systems</span><b>47 tests</b><span>Live detection plane + analyst-feedback learning plane with gated promotion and rollback</span></div>
             </div>
             <ul class="tags"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>React</li><li>TypeScript</li><li>Vite</li></ul>
             <div class="links"><a href="https://github.com/muthukkumaranb/vitcsiorigins">Repo</a></div>
@@ -1002,10 +1002,10 @@ main, footer { position: relative; z-index: 1; }
         <div class="pwin-body">
           <div class="txt">
             <h3>Mini ERP<span class="sub">14 business modules in one Django codebase</span></h3>
-            <p class="mine"><b>My part:</b> inventory, purchasing and procurement with Celery background tasks, the audit log via Django signals, and the local-LLM voice assistant API. Teammate Jarshin J S built accounts, manufacturing, blockchain, foreign trade and delivery.</p>
+            <p class="mine"><b>My part:</b> Inventory, purchasing and procurement with Celery background tasks, the audit log via Django signals, and the local-LLM voice assistant API.<br><b>Team:</b> Jarshin J S built accounts, manufacturing, blockchain, foreign trade and delivery.</p>
             <div class="kv">
-              <div><span class="l">Backend</span><b>14 apps</b><span>team build; HTMX front end, Celery jobs, signal-based audit log</span></div>
-              <div><span class="l">ML</span><b>8 intents</b><span>voice requests → validated ERP actions through a local LLM</span></div>
+              <div><span class="l">Backend</span><b>14 apps</b><span>Team build; HTMX front end, Celery jobs, signal-based audit log</span></div>
+              <div><span class="l">ML</span><b>8 intents</b><span>Voice requests → validated ERP actions through a local LLM</span></div>
             </div>
             <ul class="tags"><li>Django</li><li>DRF</li><li>HTMX</li><li>Celery</li><li>Ollama</li><li>pytest</li></ul>
             <div class="links"><a href="minierp.html">Case study →</a><a href="https://github.com/muthukkumaranb/minierp">Repo</a></div>
@@ -1035,7 +1035,7 @@ main, footer { position: relative; z-index: 1; }
       <article class="pcard reveal" data-tags="ml">
         <span class="kicker">Jul 2026 · Aerothon 2026 (HAL x IIT Indore) · team of 2</span>
         <h3>HoloTwin</h3>
-        <p>Physics-informed digital twin of a single-spool turbojet. <b style="color:var(--fg)">My part:</b> the PINN surrogate in PyTorch, with pressure-monotonicity and power-balance constraints in the loss, exported to ONNX and compared against a Random Forest baseline.</p>
+        <p>Physics-informed digital twin of a single-spool turbojet. <b style="color:var(--fg)">My part:</b> The PINN surrogate in PyTorch, with pressure-monotonicity and power-balance constraints in the loss, exported to ONNX and compared against a Random Forest baseline.</p>
         <div class="links"><a href="https://github.com/muthukkumaranb/HoloTwin-AeroThon">Model repo</a><a href="https://github.com/muthukkumaranb/iiti-aerothon">App repo</a></div>
       </article>
       <article class="pcard reveal" data-tags="ml backend">
