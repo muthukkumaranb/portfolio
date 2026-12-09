@@ -617,6 +617,12 @@ main, footer { position: relative; z-index: 1; }
 @media (max-width: 900px) { .pwin-extra { display: none; } }
 /* centre a lone last card in the 3-column hackathon grid */
 @media (min-width: 901px) { .hk.last-center { grid-column: 2; } }
+/* education: larger CGPA badge filling the card height */
+.edu-stat-lg { align-self: stretch; align-content: center; padding: 1.4rem 1.2rem; }
+.edu-stat-lg b { font-size: 3.4rem; }
+.edu-stat-lg span { font-size: 0.95rem; }
+/* notes list: status badge after each title */
+.posts .state { margin-left: 0.5rem; vertical-align: 0.15em; }
 </style>
 </head>
 <body>
@@ -1114,7 +1120,12 @@ main, footer { position: relative; z-index: 1; }
       <h2 id="h-writing"><span class="num">V.</span>Notes on things I fixed or built</h2>
     </div>
     <ul class="posts">
-      <li><span class="mono muted">Oct 2026</span><div><a href="notes-x-or-default.html">The <code>x or default</code> bug in Haystack's Lara translator</a><p>A detailed review: how a common Python idiom silently ignored <code>reasoning=False</code>, the root cause, the fix and its regression test, the edge cases it leaves open, and a checklist for any codebase.</p></div></li>
+      <li><span class="mono muted">Nov 2026</span><div><a href="https://github.com/deepset-ai/haystack-core-integrations/pull/4247" target="_blank" rel="noopener noreferrer">Haystack HuggingFaceAPIChatGenerator: an empty <code>tools=[]</code> override was ignored</a><span class="state merged">merged</span><p>An explicit <code>run(tools=[])</code> was replaced by the tools set at initialisation. The fallback now tells <code>None</code> apart from an intentionally empty list in both <code>run()</code> and <code>run_async()</code>, with synchronous and asynchronous regression tests. PR #4247, issue #4181.</p></div></li>
+      <li><span class="mono muted">Nov 2026</span><div><a href="https://github.com/deepset-ai/haystack-core-integrations/pull/4177" target="_blank" rel="noopener noreferrer">Haystack TransformersExtractiveReader: <code>stride=0</code> was ignored</a><span class="state merged">merged</span><p>A truthiness-based fallback dropped <code>stride=0</code>, so users could not turn off overlap between split sequences. Corrected the fallback so an explicit <code>0</code> is respected, with a regression test. PR #4177, issue #4176.</p></div></li>
+      <li><span class="mono muted">Nov 2026</span><div><a href="https://github.com/eadwinCode/django-ninja-extra/pull/397" target="_blank" rel="noopener noreferrer">Django Ninja Extra: cloned async operations must keep <code>is_coroutine</code></a><span class="state open">open</span><p>Regression tests that cloning an operation preserves its custom <code>is_coroutine</code> attribute, for compatibility with Django Ninja 1.6.0's operation cloning. PR #397.</p></div></li>
+      <li><span class="mono muted">Nov 2026</span><div><a href="https://github.com/vitalik/django-ninja/pull/1835" target="_blank" rel="noopener noreferrer">Django Ninja: why some ModelSchema fields come out optional</a><span class="state open">open</span><p>Documentation clarifying that auto-generated primary keys and <code>blank=True</code> / <code>null=True</code> fields appear as optional or nullable fields in generated schemas. PR #1835.</p></div></li>
+      <li><span class="mono muted">Oct 2026</span><div><a href="notes-x-or-default.html">The <code>x or default</code> bug in Haystack's Lara translator</a><span class="state merged">merged</span><p>A detailed review: how a common Python idiom silently ignored <code>reasoning=False</code>, the root cause, the fix and its regression test, the edge cases it leaves open, and a checklist for any codebase.</p></div></li>
+      <li><span class="mono muted">Oct 2026</span><div><a href="https://github.com/run-llama/llama_index/pull/23664" target="_blank" rel="noopener noreferrer">LlamaIndex SimpleDirectoryReader: crash on an fsspec <code>DirFileSystem</code></a><span class="state open">open</span><p>Loading documents through an fsspec <code>DirFileSystem</code> failed with <code>'PurePosixPath' object is not iterable</code>. The fix passes string paths at the three <code>fs.open()</code> call sites, with three regression tests for sync, async and single-file reads; all 34 reader tests pass. PR #23664, issue #23663.</p></div></li>
     </ul>
   </div>
 </section>
@@ -1213,8 +1224,9 @@ main, footer { position: relative; z-index: 1; }
           <div class="edu-label">Certification</div>
           <div class="links"><a href="certificates/java-diploma.jpg">Advanced Diploma in Java Programming</a></div>
         </div>
-        <div class="edu-stat">
+        <div class="edu-stat edu-stat-lg">
           <b>9.05</b><span>CGPA out of 10</span>
+          <div class="edu-bar" aria-hidden="true"><i style="width:90.5%"></i></div>
         </div>
       </div>
     </article>
