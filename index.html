@@ -612,6 +612,11 @@ main, footer { position: relative; z-index: 1; }
 .hero-now a.fz-in { text-decoration: none; }
 .hero-now a.fz-in:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--rule)); color: var(--fg); }
 @media (max-width: 900px) { .hero-side { order: -1; } .hero-now { display: none; } }
+/* card side column: figure plus supporting facts (desktop only) */
+.pwin-side { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+@media (max-width: 900px) { .pwin-extra { display: none; } }
+/* centre a lone last card in the 3-column hackathon grid */
+@media (min-width: 901px) { .hk.last-center { grid-column: 2; } }
 </style>
 </head>
 <body>
@@ -811,10 +816,23 @@ main, footer { position: relative; z-index: 1; }
             <ul class="tags"><li>Python</li><li>LightGBM</li><li>conformal prediction</li><li>adaptive conformal inference</li><li>Backblaze Drive Stats</li></ul>
             <div class="links"><a href="https://github.com/muthukkumaranb/conformal-drive-shift" target="_blank" rel="noopener noreferrer">Code repository &rarr;</a></div>
           </div>
+          <div class="pwin-side">
           <figure class="viz">
             <div class="viz-cap"><span>empirical coverage &middot; 17 test months</span><span style="color:var(--accent)">ACI holds 90%</span></div>
             <img src="img/coverage_over_time.png" alt="Empirical coverage per test month on real Backblaze data: fixed split and Mondrian conformal fluctuate between 84 and 98 percent while ACI stays within about one point of the 90 percent target every month." loading="lazy" style="display:block;width:100%;height:auto;background:#fff;border-radius:6px">
           </figure>
+          <div class="viz pwin-extra" aria-label="Study design">
+            <div class="viz-cap"><span>study design &middot; from the code</span><span style="color:var(--accent)">real data</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>task &middot; drive fails within</span><b>30 days</b></div>
+              <div class="fz-in"><span>drive model</span><b>ST4000DM000</b></div>
+              <div class="fz-in"><span>features &middot; SMART 5, 187, 188, 197, 198, 9</span><b>6 raw</b></div>
+              <div class="fz-in"><span>split by time &middot; train / calibrate / test</span><b>45 / 10 / 45%</b></div>
+              <div class="fz-in"><span>coverage target &middot; random seed</span><b>90% &middot; 2026</b></div>
+              <div class="fz-out"><span>reproduce &middot; fetch_backblaze.py &rarr; 03_run_real.py</span><b>public code</b></div>
+            </div>
+          </div>
+          </div>
         </div>
       </article>
       <article class="win fwin reveal">
@@ -832,6 +850,7 @@ main, footer { position: relative; z-index: 1; }
             <p class="mine"><b>Not yet:</b> institutional ethics approval is pending and the study is not registered. No new patient data has been collected and there are no clinical results or clinical validation.</p>
             <ul class="tags"><li>Python</li><li>PyTorch</li><li>3D VAE</li><li>SimpleITK</li><li>nibabel</li><li>generative normative modelling</li></ul>
           </div>
+          <div class="pwin-side">
           <figure class="viz" aria-label="Study status: proposed protocol components versus completed technical pilots">
             <div class="viz-cap"><span>study design · pre-specified</span><span style="color:var(--warn)">protocol stage</span></div>
             <div class="fuse">
@@ -843,6 +862,23 @@ main, footer { position: relative; z-index: 1; }
               <div class="fz-out"><span>ethics approval · registration · patient cohort</span><b>pending</b></div>
             </div>
           </figure>
+          <div class="viz pwin-extra" aria-label="Completed technical pilot">
+            <div class="viz-cap"><span>technical pilot &middot; completed</span><span style="color:var(--accent)">no patient data</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>synthetic phantoms &middot; planted anomaly recovered</span><b>4 / 8</b></div>
+              <div class="fz-in"><span>Bonn FCD MRI &middot; public &middot; reduced resolution</span><b>low hit rate</b></div>
+              <div class="fz-in"><span>end-to-end pipeline &middot; SimpleITK, nibabel, PyTorch</span><b>built</b></div>
+            </div>
+          </div>
+          <div class="viz pwin-extra" aria-label="Planned power analysis">
+            <div class="viz-cap"><span>power analysis &middot; Monte Carlo</span><span style="color:var(--warn)">planned study</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>15 patients &middot; the two scores unrelated</span><b>~62%</b></div>
+              <div class="fz-in"><span>15 patients &middot; correlation &rho; = 0.5</span><b>~86%</b></div>
+              <div class="fz-out"><span>clinical results</span><b>none yet</b></div>
+            </div>
+          </div>
+          </div>
         </div>
       </article>
     </div>
@@ -875,10 +911,20 @@ main, footer { position: relative; z-index: 1; }
             <ul class="tags"><li>Python</li><li>LightGBM</li><li>quantile regression</li><li>conformal prediction</li><li>NASA C-MAPSS</li><li>OR-Tools</li><li>Streamlit</li><li>SQLite</li><li>pytest</li></ul>
             <div class="links"><a href="shikra.html">Case study →</a><a href="#demos">Try the RUL demo</a><a href="https://github.com/muthukkumaranb/shikra">Repo</a></div>
           </div>
+          <div class="pwin-side">
           <figure class="viz">
             <div class="viz-cap"><span>held-out engine FD001 · unit 79</span><span style="color:var(--accent)">80% band · median · true</span></div>
             <svg viewBox="0 0 300 130" role="img" aria-label="SHIKRA remaining-life prediction band narrowing to zero for held-out engine FD001 unit 79"><line class="grid-l" x1="26" x2="294" y1="112.0" y2="112.0"/><text x="22" y="115.0" text-anchor="end">0</text><line class="grid-l" x1="26" x2="294" y1="72.0" y2="72.0"/><text x="22" y="75.0" text-anchor="end">50</text><line class="grid-l" x1="26" x2="294" y1="32.0" y2="32.0"/><text x="22" y="35.0" text-anchor="end">100</text><path class="band" d="M26.0 12.0 L27.4 12.0 L28.7 12.0 L30.1 12.0 L31.4 12.0 L32.8 12.0 L34.1 12.0 L35.5 12.0 L36.8 12.0 L38.2 12.0 L39.5 12.0 L40.9 12.0 L42.2 12.0 L43.6 12.0 L44.9 12.0 L46.3 12.0 L47.7 12.0 L49.0 12.0 L50.4 12.0 L51.7 12.0 L53.1 12.0 L54.4 12.0 L55.8 12.0 L57.1 12.0 L58.5 12.0 L59.8 12.0 L61.2 12.0 L62.5 12.0 L63.9 12.0 L65.3 12.0 L66.6 12.0 L68.0 12.0 L69.3 12.0 L70.7 12.0 L72.0 12.0 L73.4 12.0 L74.7 12.0 L76.1 12.0 L77.4 12.0 L78.8 12.0 L80.1 12.0 L81.5 12.0 L82.8 12.0 L84.2 12.0 L85.6 12.0 L86.9 12.0 L88.3 12.0 L89.6 12.0 L91.0 12.0 L92.3 12.0 L93.7 12.0 L95.0 12.0 L96.4 12.0 L97.7 12.0 L99.1 12.0 L100.4 12.0 L101.8 12.0 L103.2 12.0 L104.5 12.0 L105.9 12.0 L107.2 12.0 L108.6 12.0 L109.9 12.0 L111.3 12.0 L112.6 12.0 L114.0 12.0 L115.3 12.0 L116.7 12.0 L118.0 12.0 L119.4 12.0 L120.7 12.0 L122.1 12.0 L123.5 12.0 L124.8 12.0 L126.2 12.0 L127.5 12.0 L128.9 12.0 L130.2 12.0 L131.6 12.0 L132.9 12.0 L134.3 12.0 L135.6 12.0 L137.0 12.0 L138.3 12.0 L139.7 12.0 L141.1 12.0 L142.4 12.0 L143.8 12.0 L145.1 12.0 L146.5 12.0 L147.8 12.0 L149.2 12.0 L150.5 12.0 L151.9 12.0 L153.2 12.0 L154.6 12.0 L155.9 12.0 L157.3 12.0 L158.6 12.0 L160.0 12.0 L161.4 12.0 L162.7 12.0 L164.1 12.0 L165.4 12.0 L166.8 12.1 L168.1 12.0 L169.5 13.1 L170.8 12.8 L172.2 13.6 L173.5 12.6 L174.9 12.5 L176.2 12.0 L177.6 12.0 L178.9 12.0 L180.3 12.6 L181.7 12.5 L183.0 12.0 L184.4 12.2 L185.7 12.7 L187.1 14.2 L188.4 13.1 L189.8 15.6 L191.1 16.9 L192.5 17.3 L193.8 18.2 L195.2 16.4 L196.5 15.6 L197.9 15.6 L199.3 14.6 L200.6 16.2 L202.0 16.0 L203.3 16.8 L204.7 19.3 L206.0 19.4 L207.4 21.6 L208.7 22.2 L210.1 27.8 L211.4 27.0 L212.8 33.2 L214.1 31.4 L215.5 32.7 L216.8 32.1 L218.2 32.4 L219.6 29.9 L220.9 31.3 L222.3 32.2 L223.6 31.2 L225.0 39.2 L226.3 38.5 L227.7 32.2 L229.0 39.9 L230.4 39.2 L231.7 37.0 L233.1 36.1 L234.4 39.0 L235.8 42.6 L237.2 49.0 L238.5 40.2 L239.9 39.8 L241.2 42.6 L242.6 44.1 L243.9 50.0 L245.3 61.7 L246.6 61.1 L248.0 67.8 L249.3 63.4 L250.7 71.9 L252.0 72.6 L253.4 65.3 L254.7 75.3 L256.1 72.9 L257.5 72.8 L258.8 72.6 L260.2 82.3 L261.5 80.1 L262.9 78.6 L264.2 85.4 L265.6 88.6 L266.9 83.4 L268.3 89.0 L269.6 91.0 L271.0 93.4 L272.3 95.2 L273.7 95.7 L275.1 96.7 L276.4 97.7 L277.8 99.3 L279.1 97.7 L280.5 97.4 L281.8 97.5 L283.2 97.1 L284.5 97.7 L285.9 95.8 L287.2 96.3 L288.6 101.4 L289.9 105.7 L291.3 102.4 L292.6 103.4 L294.0 102.1 L294.0 112.0 L292.6 112.0 L291.3 112.0 L289.9 112.0 L288.6 112.0 L287.2 112.0 L285.9 111.0 L284.5 109.7 L283.2 109.5 L281.8 109.3 L280.5 108.7 L279.1 107.7 L277.8 107.6 L276.4 106.4 L275.1 105.4 L273.7 104.0 L272.3 103.4 L271.0 99.9 L269.6 99.7 L268.3 97.6 L266.9 97.1 L265.6 97.4 L264.2 95.8 L262.9 93.8 L261.5 95.1 L260.2 92.0 L258.8 92.1 L257.5 90.1 L256.1 90.2 L254.7 88.9 L253.4 85.3 L252.0 88.4 L250.7 88.2 L249.3 87.8 L248.0 85.6 L246.6 84.9 L245.3 82.8 L243.9 80.5 L242.6 79.4 L241.2 77.8 L239.9 77.8 L238.5 77.7 L237.2 78.1 L235.8 77.2 L234.4 73.9 L233.1 73.6 L231.7 75.4 L230.4 76.0 L229.0 74.7 L227.7 74.9 L226.3 74.3 L225.0 74.1 L223.6 71.0 L222.3 69.0 L220.9 69.1 L219.6 66.4 L218.2 70.0 L216.8 72.8 L215.5 75.8 L214.1 72.0 L212.8 72.2 L211.4 72.2 L210.1 72.4 L208.7 64.9 L207.4 66.0 L206.0 62.6 L204.7 60.2 L203.3 54.9 L202.0 54.1 L200.6 52.5 L199.3 51.3 L197.9 54.4 L196.5 56.5 L195.2 56.8 L193.8 60.6 L192.5 61.3 L191.1 61.5 L189.8 57.4 L188.4 53.5 L187.1 58.9 L185.7 54.6 L184.4 52.6 L183.0 57.8 L181.7 56.9 L180.3 56.0 L178.9 57.0 L177.6 54.2 L176.2 52.9 L174.9 54.7 L173.5 57.5 L172.2 57.1 L170.8 56.0 L169.5 55.2 L168.1 46.9 L166.8 49.4 L165.4 47.0 L164.1 46.5 L162.7 43.4 L161.4 43.5 L160.0 35.6 L158.6 35.5 L157.3 35.2 L155.9 38.2 L154.6 35.6 L153.2 35.4 L151.9 38.0 L150.5 37.1 L149.2 32.2 L147.8 31.6 L146.5 34.5 L145.1 31.8 L143.8 29.7 L142.4 28.7 L141.1 26.9 L139.7 25.3 L138.3 23.5 L137.0 21.8 L135.6 21.0 L134.3 22.1 L132.9 21.8 L131.6 20.2 L130.2 18.7 L128.9 21.0 L127.5 20.4 L126.2 20.1 L124.8 20.5 L123.5 21.7 L122.1 22.8 L120.7 20.3 L119.4 20.8 L118.0 17.7 L116.7 15.1 L115.3 15.1 L114.0 16.8 L112.6 17.3 L111.3 18.2 L109.9 20.1 L108.6 18.0 L107.2 18.2 L105.9 19.6 L104.5 18.0 L103.2 17.0 L101.8 16.2 L100.4 16.5 L99.1 18.2 L97.7 17.0 L96.4 19.1 L95.0 15.5 L93.7 16.5 L92.3 16.7 L91.0 17.4 L89.6 16.9 L88.3 17.0 L86.9 16.3 L85.6 17.8 L84.2 17.4 L82.8 15.5 L81.5 15.3 L80.1 14.8 L78.8 15.0 L77.4 15.8 L76.1 16.8 L74.7 15.8 L73.4 16.6 L72.0 16.2 L70.7 15.9 L69.3 15.3 L68.0 14.5 L66.6 14.5 L65.3 14.5 L63.9 14.5 L62.5 14.5 L61.2 14.5 L59.8 14.5 L58.5 14.5 L57.1 14.5 L55.8 14.5 L54.4 14.5 L53.1 14.5 L51.7 15.0 L50.4 15.4 L49.0 15.4 L47.7 15.3 L46.3 15.7 L44.9 16.6 L43.6 16.5 L42.2 15.4 L40.9 16.2 L39.5 16.2 L38.2 16.6 L36.8 17.3 L35.5 17.0 L34.1 17.5 L32.8 15.8 L31.4 16.6 L30.1 16.1 L28.7 16.6 L27.4 16.8 L26.0 14.6 Z"/><path class="tru" d="M26.0 12.0 L27.4 12.0 L28.7 12.0 L30.1 12.0 L31.4 12.0 L32.8 12.0 L34.1 12.0 L35.5 12.0 L36.8 12.0 L38.2 12.0 L39.5 12.0 L40.9 12.0 L42.2 12.0 L43.6 12.0 L44.9 12.0 L46.3 12.0 L47.7 12.0 L49.0 12.0 L50.4 12.0 L51.7 12.0 L53.1 12.0 L54.4 12.0 L55.8 12.0 L57.1 12.0 L58.5 12.0 L59.8 12.0 L61.2 12.0 L62.5 12.0 L63.9 12.0 L65.3 12.0 L66.6 12.0 L68.0 12.0 L69.3 12.0 L70.7 12.0 L72.0 12.0 L73.4 12.0 L74.7 12.0 L76.1 12.0 L77.4 12.0 L78.8 12.0 L80.1 12.0 L81.5 12.0 L82.8 12.0 L84.2 12.0 L85.6 12.0 L86.9 12.0 L88.3 12.0 L89.6 12.0 L91.0 12.0 L92.3 12.0 L93.7 12.0 L95.0 12.0 L96.4 12.0 L97.7 12.0 L99.1 12.0 L100.4 12.0 L101.8 12.0 L103.2 12.0 L104.5 12.0 L105.9 12.0 L107.2 12.0 L108.6 12.0 L109.9 12.0 L111.3 12.0 L112.6 12.0 L114.0 12.0 L115.3 12.0 L116.7 12.0 L118.0 12.0 L119.4 12.0 L120.7 12.0 L122.1 12.0 L123.5 12.0 L124.8 12.0 L126.2 12.8 L127.5 13.6 L128.9 14.4 L130.2 15.2 L131.6 16.0 L132.9 16.8 L134.3 17.6 L135.6 18.4 L137.0 19.2 L138.3 20.0 L139.7 20.8 L141.1 21.6 L142.4 22.4 L143.8 23.2 L145.1 24.0 L146.5 24.8 L147.8 25.6 L149.2 26.4 L150.5 27.2 L151.9 28.0 L153.2 28.8 L154.6 29.6 L155.9 30.4 L157.3 31.2 L158.6 32.0 L160.0 32.8 L161.4 33.6 L162.7 34.4 L164.1 35.2 L165.4 36.0 L166.8 36.8 L168.1 37.6 L169.5 38.4 L170.8 39.2 L172.2 40.0 L173.5 40.8 L174.9 41.6 L176.2 42.4 L177.6 43.2 L178.9 44.0 L180.3 44.8 L181.7 45.6 L183.0 46.4 L184.4 47.2 L185.7 48.0 L187.1 48.8 L188.4 49.6 L189.8 50.4 L191.1 51.2 L192.5 52.0 L193.8 52.8 L195.2 53.6 L196.5 54.4 L197.9 55.2 L199.3 56.0 L200.6 56.8 L202.0 57.6 L203.3 58.4 L204.7 59.2 L206.0 60.0 L207.4 60.8 L208.7 61.6 L210.1 62.4 L211.4 63.2 L212.8 64.0 L214.1 64.8 L215.5 65.6 L216.8 66.4 L218.2 67.2 L219.6 68.0 L220.9 68.8 L222.3 69.6 L223.6 70.4 L225.0 71.2 L226.3 72.0 L227.7 72.8 L229.0 73.6 L230.4 74.4 L231.7 75.2 L233.1 76.0 L234.4 76.8 L235.8 77.6 L237.2 78.4 L238.5 79.2 L239.9 80.0 L241.2 80.8 L242.6 81.6 L243.9 82.4 L245.3 83.2 L246.6 84.0 L248.0 84.8 L249.3 85.6 L250.7 86.4 L252.0 87.2 L253.4 88.0 L254.7 88.8 L256.1 89.6 L257.5 90.4 L258.8 91.2 L260.2 92.0 L261.5 92.8 L262.9 93.6 L264.2 94.4 L265.6 95.2 L266.9 96.0 L268.3 96.8 L269.6 97.6 L271.0 98.4 L272.3 99.2 L273.7 100.0 L275.1 100.8 L276.4 101.6 L277.8 102.4 L279.1 103.2 L280.5 104.0 L281.8 104.8 L283.2 105.6 L284.5 106.4 L285.9 107.2 L287.2 108.0 L288.6 108.8 L289.9 109.6 L291.3 110.4 L292.6 111.2 L294.0 112.0"/><path class="med" d="M26.0 12.0 L27.4 12.4 L28.7 12.0 L30.1 12.0 L31.4 12.0 L32.8 12.0 L34.1 12.0 L35.5 12.0 L36.8 12.0 L38.2 12.0 L39.5 12.0 L40.9 12.0 L42.2 12.0 L43.6 12.0 L44.9 12.0 L46.3 12.1 L47.7 12.1 L49.0 12.1 L50.4 12.0 L51.7 12.0 L53.1 12.0 L54.4 12.0 L55.8 12.0 L57.1 12.0 L58.5 12.0 L59.8 12.0 L61.2 12.0 L62.5 12.0 L63.9 12.0 L65.3 12.0 L66.6 12.0 L68.0 12.0 L69.3 12.0 L70.7 12.2 L72.0 12.1 L73.4 12.0 L74.7 12.0 L76.1 13.3 L77.4 12.7 L78.8 12.0 L80.1 12.0 L81.5 12.2 L82.8 13.0 L84.2 13.6 L85.6 13.8 L86.9 13.7 L88.3 12.6 L89.6 13.1 L91.0 12.8 L92.3 13.0 L93.7 13.5 L95.0 12.9 L96.4 13.4 L97.7 13.9 L99.1 14.2 L100.4 13.7 L101.8 13.2 L103.2 12.8 L104.5 12.6 L105.9 12.8 L107.2 12.5 L108.6 12.6 L109.9 12.6 L111.3 12.4 L112.6 12.3 L114.0 12.2 L115.3 12.0 L116.7 12.1 L118.0 12.0 L119.4 12.0 L120.7 12.1 L122.1 12.0 L123.5 12.0 L124.8 12.0 L126.2 12.0 L127.5 12.6 L128.9 14.0 L130.2 12.5 L131.6 12.3 L132.9 12.1 L134.3 12.0 L135.6 12.0 L137.0 12.0 L138.3 13.0 L139.7 13.4 L141.1 13.0 L142.4 13.4 L143.8 13.6 L145.1 17.4 L146.5 16.9 L147.8 17.4 L149.2 15.6 L150.5 19.3 L151.9 21.2 L153.2 18.8 L154.6 18.2 L155.9 18.6 L157.3 18.2 L158.6 23.0 L160.0 21.0 L161.4 29.4 L162.7 33.1 L164.1 33.3 L165.4 36.6 L166.8 38.6 L168.1 38.1 L169.5 40.8 L170.8 42.4 L172.2 44.7 L173.5 41.0 L174.9 38.6 L176.2 36.6 L177.6 37.2 L178.9 38.4 L180.3 35.1 L181.7 34.1 L183.0 39.4 L184.4 28.4 L185.7 32.1 L187.1 45.4 L188.4 37.7 L189.8 44.7 L191.1 47.9 L192.5 51.5 L193.8 52.8 L195.2 42.2 L196.5 41.3 L197.9 41.2 L199.3 37.5 L200.6 38.6 L202.0 41.4 L203.3 47.0 L204.7 48.9 L206.0 48.4 L207.4 53.0 L208.7 51.6 L210.1 63.1 L211.4 65.8 L212.8 67.9 L214.1 66.6 L215.5 66.8 L216.8 66.8 L218.2 66.8 L219.6 61.5 L220.9 65.2 L222.3 63.6 L223.6 63.8 L225.0 65.2 L226.3 64.6 L227.7 65.4 L229.0 65.2 L230.4 66.6 L231.7 66.5 L233.1 66.7 L234.4 64.3 L235.8 64.7 L237.2 66.1 L238.5 63.0 L239.9 62.4 L241.2 64.6 L242.6 67.4 L243.9 68.8 L245.3 77.9 L246.6 80.6 L248.0 81.3 L249.3 83.3 L250.7 83.8 L252.0 85.4 L253.4 82.0 L254.7 83.4 L256.1 87.2 L257.5 87.0 L258.8 89.5 L260.2 88.8 L261.5 91.1 L262.9 89.9 L264.2 91.1 L265.6 92.3 L266.9 92.1 L268.3 93.8 L269.6 95.0 L271.0 97.3 L272.3 98.6 L273.7 100.2 L275.1 102.6 L276.4 103.8 L277.8 105.0 L279.1 104.8 L280.5 105.3 L281.8 105.4 L283.2 105.0 L284.5 105.6 L285.9 107.0 L287.2 107.9 L288.6 109.0 L289.9 109.4 L291.3 109.9 L292.6 110.8 L294.0 111.4"/><line class="rstar" x1="26" x2="294" y1="108.0" y2="108.0"/><line class="sweep" x1="26" x2="26" y1="8" y2="112" style="--sweep:268px"/><text x="294" y="126" text-anchor="end">cycle →</text></svg>
           </figure>
+          <div class="viz pwin-extra" aria-label="Interval coverage before and after conformal calibration">
+            <div class="viz-cap"><span>80% intervals &middot; raw &rarr; conformal</span><span style="color:var(--accent)">mine</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>FD001 test set</span><b>61% &rarr; 81%</b></div>
+              <div class="fz-in"><span>FD003 test set</span><b>57% &rarr; 79%</b></div>
+              <div class="fz-in"><span>held-out replay &middot; 400 points</span><b>56% &rarr; 81.8%</b></div>
+            </div>
+          </div>
+          </div>
         </div>
       </article>
       <article class="win fwin reveal">
@@ -894,6 +940,7 @@ main, footer { position: relative; z-index: 1; }
             <ul class="tags"><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>PCAP processing</li><li>network flows</li><li>SHA-256</li><li>Ed25519</li><li>Merkle trees</li></ul>
             <div class="links"><a href="shadowcat.html">Case study →</a><a href="#demos">Tamper with the log</a><a href="https://github.com/muthukkumaranb/ShadowCat">Repo</a></div>
           </div>
+          <div class="pwin-side">
           <figure class="viz" aria-label="Illustration of ShadowCat's signed hash chain">
             <div class="viz-cap"><span>audit chain · sha-256</span><span style="color:var(--accent)">verified</span></div>
             <div class="mchain">
@@ -904,6 +951,15 @@ main, footer { position: relative; z-index: 1; }
             <div class="mroot"><span>merkle root</span><b>signed · ed25519</b></div>
             <div class="sig"><span>tamper-evident</span><span>offline</span><span>75 tests</span></div>
           </figure>
+          <div class="viz pwin-extra" aria-label="Per-minute network state">
+            <div class="viz-cap"><span>406-feature state &middot; per minute</span><span style="color:var(--accent)">mine</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>flow features &middot; CICFlowMeter CSV</span><b>388</b></div>
+              <div class="fz-in"><span>packet features &middot; parsed from PCAP</span><b>12</b></div>
+              <div class="fz-in"><span>presence masks &middot; missing &ne; zero</span><b>6</b></div>
+            </div>
+          </div>
+          </div>
         </div>
       </article>
       <article class="win fwin reveal">
@@ -919,6 +975,7 @@ main, footer { position: relative; z-index: 1; }
             <ul class="tags"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>React</li><li>TypeScript</li><li>Vite</li></ul>
             <div class="links"><a href="https://github.com/muthukkumaranb/vitcsiorigins">Repo</a></div>
           </div>
+          <div class="pwin-side">
           <figure class="viz" aria-label="SENTINEL risk fusion pipeline">
             <div class="viz-cap"><span>risk fusion · per event</span><span style="color:var(--accent)">live</span></div>
             <div class="fuse">
@@ -929,6 +986,15 @@ main, footer { position: relative; z-index: 1; }
               <div class="fz-out"><span>risk score 0–100</span><b>→ alert · incident INC-001</b></div>
             </div>
           </figure>
+          <div class="viz pwin-extra" aria-label="SENTINEL two-plane architecture">
+            <div class="viz-cap"><span>two-plane architecture</span><span style="color:var(--accent)">decoupled</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>plane A &middot; ingest + schema validation</span><b>POST /api/events</b></div>
+              <div class="fz-in"><span>plane B &middot; verified analyst feedback</span><b>POST /api/feedback</b></div>
+              <div class="fz-out"><span>multi-metric evaluation &rarr; promotion gate</span><b>promote &middot; rollback</b></div>
+            </div>
+          </div>
+          </div>
         </div>
       </article>
       <article class="win fwin reveal">
@@ -944,10 +1010,20 @@ main, footer { position: relative; z-index: 1; }
             <ul class="tags"><li>Django</li><li>DRF</li><li>HTMX</li><li>Celery</li><li>Ollama</li><li>pytest</li></ul>
             <div class="links"><a href="minierp.html">Case study →</a><a href="https://github.com/muthukkumaranb/minierp">Repo</a></div>
           </div>
+          <div class="pwin-side">
           <figure class="viz" aria-label="The 14 Django apps in Mini ERP">
             <div class="viz-cap"><span>apps/</span><span>102 tests</span></div>
             <div class="mods" id="mods"><span>accounts</span><span>products</span><span>sales</span><span>purchase</span><span>inventory</span><span>manufacturing</span><span>procurement</span><span>delivery</span><span>foreign_trade</span><span>reports</span><span>dashboard</span><span>notifications</span><span>audit_logs</span><span>blockchain</span></div>
           </figure>
+          <div class="viz pwin-extra" aria-label="Voice assistant API">
+            <div class="viz-cap"><span>voice assistant API &middot; mine</span><span style="color:var(--accent)">local LLM</span></div>
+            <div class="fuse">
+              <div class="fz-in"><span>llama3.1 via Ollama &middot; proposes intent JSON</span><b>on-device</b></div>
+              <div class="fz-in"><span>fixed handler table &middot; 8 intents &middot; auth</span><b>allowlist</b></div>
+              <div class="fz-out"><span>unknown intent or malformed reply</span><b>never run</b></div>
+            </div>
+          </div>
+          </div>
         </div>
       </article>
     </div>
@@ -971,7 +1047,8 @@ main, footer { position: relative; z-index: 1; }
       <article class="pcard reveal" data-tags="ml">
         <span class="kicker">Dec 2025 · Computer vision · solo</span>
         <h3>Air Canva</h3>
-        <p>Draw in the air: MediaPipe hand tracking from a webcam drives a canvas, with finger gestures to draw, erase and pick colours.</p>
+        <p>Draw in the air with a webcam: MediaPipe Hands tracks hand landmarks in real time and OpenCV renders the strokes on a canvas. Raise your index finger to draw, lower it to stop, hover over the on-screen palette to switch between red, green, blue, yellow and an eraser, and open your palm then close it into a fist to clear the canvas. Keyboard shortcuts adjust brush size (<code>+</code> / <code>-</code>), clear (<code>c</code>) and quit (<code>q</code>).</p>
+        <ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe Hands</li></ul>
         <div class="links"><a href="https://github.com/muthukkumaranb/aircanva">Repo</a></div>
       </article>
       <article class="pcard reveal" data-tags="ml">
@@ -980,6 +1057,13 @@ main, footer { position: relative; z-index: 1; }
         <p>Upload a PDF and ask questions about it, through a Streamlit UI or the command line. LangChain pipeline: PyPDF ingestion, token-based chunking, local sentence-transformer embeddings (all-MiniLM-L6-v2), a ChromaDB vector store, top-4 semantic retrieval, and Gemini answers grounded only in the retrieved context.</p>
         <ul class="tags"><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>sentence-transformers</li><li>Gemini</li><li>Streamlit</li><li>RAG</li></ul>
         <div class="links"><a href="https://github.com/muthukkumaranb/rag-pdf" target="_blank" rel="noopener noreferrer">Repo</a></div>
+      </article>
+      <article class="pcard reveal" data-tags="backend">
+        <span class="kicker">Sparkathon (Electra) finalist · team project</span>
+        <h3>Platter to Purpose</h3>
+        <p>A surplus-food rescue platform connecting hotels with orphanages. Two roles: hotels post and manage surplus food and verify pickups; orphanages browse, claim donations, manage pickups and leave feedback. Email OTP registration, with one-click demo accounts on the live site.</p>
+        <ul class="tags"><li>Python</li><li>Django</li><li>JavaScript</li></ul>
+        <div class="links"><a href="https://muthukkumaranb.pythonanywhere.com" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/muthukkumaranb/platter_to_purpose" target="_blank" rel="noopener noreferrer">Repo</a><a href="certificates/electra.jpeg">Certificate</a></div>
       </article>
     </div>
   </div>
@@ -1054,6 +1138,16 @@ main, footer { position: relative; z-index: 1; }
         </div>
       </div>
       <div class="xp-item reveal">
+        <span class="when">Current</span>
+        <div>
+          <h3>Student Hackathon Coordinator <span class="sub">· B.Tech Information Technology, SKCET</span></h3>
+          <ul>
+            <li>Coordinate hackathon participation for the B.Tech IT department at Sri Krishna College of Engineering and Technology.</li>
+            <li>Conducted <a href="https://www.hackerrank.com/contests/tech-escape/challenges">Tech-Escape</a>, a HackerRank coding contest, leading the organising team.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp-item reveal">
         <span class="when">Aug – Oct 2026</span>
         <div>
           <h3>Team lead, Smart India Hackathon 2026 <span class="sub">· team NOT TODAY, HACKERS (6 members)</span></h3>
@@ -1071,16 +1165,6 @@ main, footer { position: relative; z-index: 1; }
           <ul>
             <li>Taught Python, C and C++ to 50+ students; conducted laboratory sessions and practical exercises, wrote practice sets and ran doubt-clearing sessions.</li>
             <li>Certificate of excellence for communication and technical delivery (<a href="certificates/internship.jpg">certificate</a>).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="xp-item reveal">
-        <span class="when">Current</span>
-        <div>
-          <h3>Student Hackathon Coordinator <span class="sub">· B.Tech Information Technology, SKCET</span></h3>
-          <ul>
-            <li>Coordinate hackathon participation for the B.Tech IT department at Sri Krishna College of Engineering and Technology.</li>
-            <li>Conducted <a href="https://www.hackerrank.com/contests/tech-escape/challenges">Tech-Escape</a>, a HackerRank coding contest, leading the organising team.</li>
           </ul>
         </div>
       </div>
@@ -1106,7 +1190,7 @@ main, footer { position: relative; z-index: 1; }
       <article class="hk reveal"><span class="hk-badge">Participant</span><h3>10 Days of Voice Agents for Bharat</h3><p>Murf AI · ASHA health voice agent</p><div class="links"><a href="https://github.com/muthukkumaranb/murf-voice-ai">Repo</a></div></article>
       <article class="hk reveal"><span class="hk-badge">Participant</span><h3>UIDAI Data Hackathon</h3><p>Unique Identification Authority of India</p></article>
       <article class="hk reveal"><span class="hk-badge">Participant</span><h3>Road Safety Hackathon</h3><p>IIT Madras</p></article>
-      <article class="hk reveal"><span class="hk-badge">Participant</span><h3>Socialis Impulsum</h3><p>IIT Madras · event participation, not a competitive hackathon</p></article>
+      <article class="hk reveal last-center"><span class="hk-badge">Participant</span><h3>Socialis Impulsum</h3><p>IIT Madras · event participation, not a competitive hackathon</p></article>
     </div>
   </div>
 </section>
