@@ -621,6 +621,14 @@ main, footer { position: relative; z-index: 1; }
 .edu-stat-lg { align-self: stretch; align-content: center; padding: 1.4rem 1.2rem; }
 .edu-stat-lg b { font-size: 3.4rem; }
 .edu-stat-lg span { font-size: 0.95rem; }
+/* centre a lone last PR card in the 2-column open-source grids */
+@media (min-width: 821px) { .oss > .pr:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.5rem); } }
+/* more projects: centre the two cards on the last row */
+@media (min-width: 821px) {
+  .grid.center-last { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid.center-last > .pcard { grid-column: span 2; }
+  .grid.center-last > .pcard:nth-child(4) { grid-column: 2 / span 2; }
+}
 /* notes list: status badge after each title */
 .posts .state { margin-left: 0.5rem; vertical-align: 0.15em; }
 </style>
@@ -806,6 +814,10 @@ main, footer { position: relative; z-index: 1; }
       <h2 id="h-research"><span class="num">II.</span>Research: two independent studies</h2>
       <p>Two sole-author projects at different stages. Neither has been published, posted as a preprint or peer reviewed; each card says exactly what is done and what is still planned.</p>
     </div>
+    <div class="sec-head">
+      <h3 style="font-size:1.2rem">Research interests</h3>
+    </div>
+    <ul class="tags"><li>Conformal prediction</li><li>Adaptive conformal inference</li><li>Uncertainty quantification</li><li>Trustworthy and reliable ML</li><li>Distribution shift and online calibration</li><li>Time-series analysis</li><li>Predictive maintenance</li><li>Biomedical machine learning</li><li>Generative normative modelling</li></ul>
     <div class="flag">
       <article class="win fwin reveal">
         <div class="win-bar"><i></i><i></i><i></i><span>~/research/conformal-drive-shift · independent study · sole author · Oct 2026 – present</span></div>
@@ -888,11 +900,6 @@ main, footer { position: relative; z-index: 1; }
         </div>
       </article>
     </div>
-
-    <div class="sec-head" style="margin-top:0.8rem">
-      <h3 style="font-size:1.2rem">Research interests</h3>
-    </div>
-    <ul class="tags"><li>Conformal prediction</li><li>Adaptive conformal inference</li><li>Uncertainty quantification</li><li>Trustworthy and reliable ML</li><li>Distribution shift and online calibration</li><li>Time-series analysis</li><li>Predictive maintenance</li><li>Biomedical machine learning</li><li>Generative normative modelling</li></ul>
   </div>
 </section>
 
@@ -1037,7 +1044,7 @@ main, footer { position: relative; z-index: 1; }
     <div class="sec-head" style="margin-top:0.8rem">
       <h3 style="font-size:1.2rem">More projects</h3>
     </div>
-    <div class="grid">
+    <div class="grid center-last">
       <article class="pcard reveal" data-tags="ml">
         <span class="kicker">Jul 2026 · Aerothon 2026 (HAL x IIT Indore) · team of 2</span>
         <h3>HoloTwin</h3>
@@ -1218,15 +1225,14 @@ main, footer { position: relative; z-index: 1; }
         <div class="edu-main">
           <h3>B.Tech, Information Technology</h3>
           <p class="edu-school">Sri Krishna College of Engineering and Technology (SKCET), Coimbatore</p>
-          <p class="muted">Second year · batch 2025 – 2029</p>
+          <p class="muted">Second year · Batch 2025 – 2029</p>
           <div class="edu-label">Relevant coursework</div>
-          <ul class="tags"><li>Data structures &amp; algorithms</li><li>OOP with C++</li><li>Discrete mathematics</li><li>Computer organization &amp; architecture</li><li>Operating systems</li></ul>
+          <ul class="tags"><li>Data structures &amp; algorithms</li><li>OOP with C++</li><li>Discrete mathematics</li><li>Computer organization &amp; architecture</li><li>Operating systems</li><li>Relational database management systems (RDBMS)</li><li>Finite automata &amp; formal language theory</li></ul>
           <div class="edu-label">Certification</div>
           <div class="links"><a href="certificates/java-diploma.jpg">Advanced Diploma in Java Programming</a></div>
         </div>
         <div class="edu-stat edu-stat-lg">
           <b>9.05</b><span>CGPA out of 10</span>
-          <div class="edu-bar" aria-hidden="true"><i style="width:90.5%"></i></div>
         </div>
       </div>
     </article>
